@@ -1,26 +1,32 @@
-# Khushi Jha — Pastel Dreamhouse Portfolio
+# Khushi Jha — Dreamhouse Portfolio
 
-An interactive, responsive React + Vite portfolio concept with a soft Pastel Barbie palette. The doll character and dollhouse rooms are illustrated in CSS; room buttons open interactive content panels.
+An interactive personal portfolio built around a pastel dreamhouse theme. Explore rooms to discover projects, skills, experience, and contact information.
 
-## Run locally
+[Visit the live portfolio](https://khushi-pastel-dreamhouse-portfolio.vercel.app)
+
+## Highlights
+
+- Responsive personal portfolio with room-based navigation.
+- Interactive 3D character rendered with React Three Fiber and Three.js.
+- Animated transitions using Framer Motion.
+- Project and experience sections with a resume download.
+
+## Stack
+
+React, Vite, Three.js, React Three Fiber, Drei, Framer Motion and CSS.
+
+## Local setup
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite.
-
-## Build for production
+Build and preview:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Before publishing
-
-- Add the latest resume PDF to `public/Khushi-Jha-Resume.pdf` and add a download link if you want the resume available directly from the site.
-- Confirm the displayed education, experience dates and project descriptions before publishing.
-- WorkSphere is labelled as an early prototype; the PCOS result is explicitly described as an experimental notebook result, not a clinical diagnostic claim.
-- Replace or supplement the CSS doll illustration with a custom 3D model later if you want a more realistic 3D dollhouse experience. This first build is a responsive interactive 2D/CSS interpretation, not a Three.js scene.
+Project content and navigation are defined in `src/main.jsx`; the 3D component lives in `src/components/Barbie3D.jsx`. Keep resume and project information current before publishing changes.
