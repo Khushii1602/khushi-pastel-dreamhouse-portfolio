@@ -1,25 +1,7 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { ContactShadows, Environment } from '@react-three/drei';
+import { ContactShadows } from '@react-three/drei';
 import * as THREE from 'three';
-
-function HairStrand({ points, radius = 0.065, color = '#49302f' }) {
-  const curve = new THREE.CatmullRomCurve3(
-    points.map(([x, y, z]) => new THREE.Vector3(x, y, z))
-  );
-
-  const geometry = new THREE.TubeGeometry(curve, 40, radius, 12, false);
-
-  return (
-    <mesh geometry={geometry}>
-      <meshStandardMaterial
-        color={color}
-        roughness={0.3}
-        metalness={0.04}
-      />
-    </mesh>
-  );
-}
 
 function DollModel({ waving, setWaving }) {
 const doll = useRef();
@@ -35,7 +17,8 @@ const rightLeg = useRef();;
     const t = state.clock.elapsedTime;
 
     if (doll.current) {
-      doll.current.position.y = Math.sin(t * 1.5) * 0.035;
+      // Bob around the resting height instead of overwriting it
+      doll.current.position.y = -1.48 + Math.sin(t * 1.5) * 0.035;
       doll.current.rotation.y =
         Math.sin(t * 0.55) * 0.07 + (hovered ? 0.2 : 0);
       doll.current.rotation.z = hovered ? -0.025 : 0;
@@ -415,14 +398,40 @@ const rightLeg = useRef();;
   );
 }
 
-export default function Barbie3D({ waving = false }) {
+export default function Barbie3D({ waving = false, paused = false, fov = 38 }) {
   const [clickedWave, setClickedWave] = useState(false);
+  const wrapRef = useRef(null);
+  const [onScreen, setOnScreen] = useState(true);
+  const [reducedMotion, setReducedMotion] = useState(
+    () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+  );
+
+  // Stop rendering while the doll is scrolled out of view, to save battery
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (!mq) return;
+    const update = () => setReducedMotion(mq.matches);
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  // 'demand' renders one still frame; 'never' stops entirely
+  const frameloop = paused || !onScreen ? 'never' : reducedMotion ? 'demand' : 'always';
   const isWaving = waving || clickedWave;
 
   return (
-    <div className="barbie3d-wrap">
+    <div className="barbie3d-wrap" ref={wrapRef}>
       <Canvas
-        camera={{ position: [0, 0.1, 8.5], fov: 38 }}
+        frameloop={frameloop}
+        camera={{ position: [0, 0.1, 8.5], fov }}
         dpr={[1, 1.5]}
         gl={{ alpha: true, antialias: true }}
       >
@@ -453,14 +462,15 @@ export default function Barbie3D({ waving = false }) {
         />
 
         <ContactShadows
-          position={[0, -1.37, 0]}
+          position={[0, -1.58, 0]}
           opacity={0.25}
           scale={4}
           blur={2.5}
           far={3}
         />
 
-        <Environment preset="studio" />
+        {/* Soft sky/ground fill in place of the studio HDR, which was downloaded from a CDN */}
+        <hemisphereLight args={['#fff6fa', '#e6d6ee', 1.1]} />
       </Canvas>
     </div>
   );

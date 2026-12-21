@@ -406,3 +406,240 @@
 }
 
 
+
+/* ==================================
+   READABILITY & ACCESSIBILITY PASS
+   Same palette, slightly deeper tones so text meets
+   WCAG AA contrast, and no body text below 12px.
+================================== */
+:root { --text-soft: #7a6676; --text-muted: #7f6a78; }
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #a5668f;
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+/* Small labels: readable size, AA contrast */
+.eyebrow { font-size: 11px; color: #82637a; }
+.nav-links { font-size: 13px; color: var(--text-soft); }
+.nav-contact { font-size: 13px; color: #7a5e73; }
+.hero-desc { font-size: 15px; color: var(--text-soft); }
+.hero-footnote { font-size: 12px; color: var(--text-muted); }
+.hero-caption { font-size: 10px; color: var(--text-muted); }
+.speech-bubble { font-size: 12px; color: #82667b; }
+.primary-btn, .secondary-btn { font-size: 13px; }
+.primary-btn { background: #8e6382; box-shadow: 0 8px 22px #8e638240; }
+.primary-btn:hover { background: #7a5070; }
+.secondary-btn { color: #7a5e73; }
+.section-heading > p { font-size: 14px; color: var(--text-soft); }
+.room-label { font-size: 10px; color: #76596f; }
+.room-door { font-size: 12px; color: #74586d; }
+.house-foundation { font-size: 10px; color: #5f4a5c; }
+.legend-number { font-size: 11px; color: #836379; }
+.legend-copy b { font-size: 13px; }
+.legend-copy small { font-size: 12px; color: var(--text-muted); }
+.closing-links a { font-size: 13px; color: #7a6676; }
+footer { font-size: 12px; color: var(--text-muted); }
+
+/* Room popup */
+.modal-kicker { font-size: 11px; color: #82637a; }
+.modal-subtitle { font-size: 14px; color: var(--text-muted); }
+.modal-copy { font-size: 15px; color: var(--text-soft); }
+.project-top { font-size: 11px; color: var(--text-muted); }
+.project-card p { font-size: 13px; color: var(--text-soft); }
+.project-note { font-size: 12px !important; color: var(--text-muted) !important; }
+.chips span { font-size: 11px; color: #76596f; }
+.text-link { font-size: 12px; color: #8a5f7d; }
+.project-links { display: flex; gap: 18px; flex-wrap: wrap; }
+.small-note { font-size: 12px; color: var(--text-muted); }
+.timeline-item small { font-size: 11px; color: #836379; }
+.timeline p { font-size: 13px; color: var(--text-soft); }
+.contact-row { font-size: 14px; color: #6f5a6c; }
+.hobby-tile p { font-size: 13px; color: var(--text-soft); }
+.modal-footer { font-size: 10px; color: var(--text-muted); }
+.modal-footer button { font-size: 12px; color: #76596f; }
+
+@media (max-width: 540px) {
+  .house-foundation { font-size: 8px; }
+}
+
+/* Placeholder while the 3D doll loads */
+.barbie3d-loading {
+  background: radial-gradient(ellipse at 50% 62%, #f3e1ec 0, transparent 55%);
+  animation: doll-loading 1.6s ease-in-out infinite alternate;
+}
+@keyframes doll-loading { from { opacity: .4; } to { opacity: 1; } }
+
+/* Turn off decorative motion when the visitor asks for less */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==================================
+   POLISH PASS — same dreamhouse theme
+================================== */
+
+/* Hero: headline and copy rise in one after another */
+@keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.hero-copy > * { animation: rise-in .8s cubic-bezier(.22,1,.36,1) both; }
+.hero-copy > *:nth-child(2) { animation-delay: .08s; }
+.hero-copy > *:nth-child(3) { animation-delay: .16s; }
+.hero-copy > *:nth-child(4) { animation-delay: .24s; }
+.hero-copy > *:nth-child(5) { animation-delay: .32s; }
+.hero-copy > *:nth-child(6) { animation-delay: .40s; }
+.hero-copy > *:nth-child(7) { animation-delay: .48s; }
+
+/* Shimmer on "dreamhouse." */
+.hero h1 em {
+  background: linear-gradient(100deg, #b18ba5 0%, #d7a8c4 35%, #f3d3e3 50%, #c59ab8 65%, #a982a0 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s ease-in-out infinite;
+}
+@keyframes shimmer { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+
+/* Quick highlights under the buttons */
+.hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 26px;
+}
+.hero-highlights span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: #ffffffb3;
+  border: 1px solid #eedde7;
+  box-shadow: 0 6px 16px #9b7b9312;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+.hero-highlights b { color: #6b5168; font-weight: 700; }
+.hero-footnote { margin-top: 20px; }
+
+/* Doll: bigger, centred, standing on her pedestal */
+.hero-art .barbie3d-wrap {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: 380px;
+  height: 520px;
+  bottom: -14px;
+}
+.hero-art .sun-disc { animation: sun-breathe 7s ease-in-out infinite; }
+@keyframes sun-breathe { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.04); } }
+.platform-base { box-shadow: 0 17px 24px #9b7b9340, 0 0 50px #f3d3e399; }
+
+/* Twinkling sparkles */
+.twinkle {
+  position: absolute;
+  pointer-events: none;
+  color: #cfa3be;
+  animation: twinkle 3.2s ease-in-out infinite;
+  z-index: 1;
+}
+@keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.7) rotate(0); } 50% { opacity: 1; transform: scale(1.1) rotate(20deg); } }
+.hero-art .t1 { top: 18%; left: 14%; font-size: 18px; }
+.hero-art .t2 { top: 8%; left: 58%; font-size: 14px; animation-delay: .8s; }
+.hero-art .t3 { top: 52%; right: 6%; font-size: 20px; animation-delay: 1.6s; }
+.hero-art .t4 { bottom: 26%; left: 24%; font-size: 12px; animation-delay: 2.3s; }
+.closing .t1 { top: 22%; left: 16%; font-size: 22px; }
+.closing .t2 { top: 30%; right: 18%; font-size: 16px; animation-delay: 1s; }
+.closing .t3 { bottom: 22%; left: 28%; font-size: 14px; animation-delay: 2s; }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.22,1,.36,1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+.house-reveal .house-room { opacity: 0; transform: translateY(16px) scale(.97); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1), box-shadow .35s ease; }
+.house-reveal.is-visible .house-room { opacity: 1; transform: none; }
+.house-reveal.is-visible .house-room:nth-child(3) { transition-delay: .08s; }
+.house-reveal.is-visible .house-room:nth-child(4) { transition-delay: .16s; }
+.house-reveal.is-visible .house-room:nth-child(5) { transition-delay: .24s; }
+.house-reveal.is-visible .house-room:nth-child(6) { transition-delay: .32s; }
+.house-reveal.is-visible .house-room:nth-child(7) { transition-delay: .40s; }
+
+/* Rooms "switch the lights on" when hovered */
+.house-reveal.is-visible .house-room:hover {
+  transform: translateY(-5px);
+  transition-delay: 0s;
+  box-shadow:
+    inset 0 0 70px #fff4dccc,
+    inset 0 0 0 1px #ffffff,
+    0 16px 28px #8f718d30;
+}
+.house-room:hover::before { background: linear-gradient(180deg, #fffaf0c0, transparent); }
+.house-room:hover .room-door { background: #fff; transform: translateY(-3px); box-shadow: 0 8px 18px #80678030; }
+.house-room:hover .window,
+.house-room:hover .arch-window,
+.house-room:hover .studio-window,
+.house-room:hover .monitor { box-shadow: 0 0 22px #fff3c8, 0 3px 8px #b28ca533; }
+.house-room:hover .floor-lamp i { box-shadow: 0 10px 30px 8px #fff1c9; }
+.house-room:focus-within { box-shadow: inset 0 0 70px #fff4dccc, 0 0 0 2px #a5668f; }
+
+/* Legend cards */
+.legend-item:hover .legend-icon { background: #ecd6e3; color: #8a5f7d; }
+
+/* Room popup: doll sits beside the title instead of over the cards */
+.room-doll-companion { top: 14px; right: 70px; width: 110px; height: 140px; }
+@media (max-width: 600px) { .room-doll-companion { width: 80px; height: 104px; top: 54px; right: 10px; } }
+
+/* Project cards */
+.project-card { position: relative; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, #e9bcd3, #d9c9ef);
+}
+.project-card.lavender::before { background: linear-gradient(90deg, #d4c6ee, #ead6f0); }
+.project-card.cream::before { background: linear-gradient(90deg, #f1d9c2, #f2d3df); }
+.project-card:hover { transform: translateY(-4px); border-color: #e2c9d8; box-shadow: 0 16px 30px #98758c1f; }
+.project-card.featured {
+  grid-column: 1 / -1;
+  padding: 22px 24px;
+  background: radial-gradient(ellipse at 100% 0, #f6e1ec 0, transparent 55%), linear-gradient(135deg, #fff8fb, #faf6ff);
+}
+.project-card.featured h3 { font-size: 26px; }
+.project-card.featured > p:first-of-type { font-size: 14px; max-width: 620px; }
+.project-card.featured .project-top span:first-child::before { content: "★ Featured · "; color: #a5668f; font-weight: 700; }
+.project-card.featured .text-link:first-child {
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: #8e6382;
+  color: #fff;
+  box-shadow: 0 8px 18px #8e638240;
+}
+.project-card.featured .text-link:first-child:hover { background: #7a5070; }
+.project-links { align-items: center; }
+
+/* Timeline dots glow */
+.timeline-item:hover .timeline-dot { background: #b97ea3; box-shadow: 0 0 0 1px #b97ea3, 0 0 0 6px #f0dce8; }
+.skill-group, .hobby-tile, .contact-row { transition: transform .25s ease, box-shadow .25s ease; }
+.skill-group:hover, .hobby-tile:hover, .contact-row:hover { transform: translateY(-3px); box-shadow: 0 12px 24px #98758c18; }
+
+@media (max-width: 768px) {
+  .hero-art .barbie3d-wrap { width: 300px; height: 410px; }
+}
+@media (max-width: 480px) {
+  .hero-art .barbie3d-wrap { width: 260px; height: 360px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .house-reveal .house-room { opacity: 1 !important; transform: none !important; }
+}
+.hero-art .speech-bubble { top: 30%; right: 8%; }
+@media (max-width: 800px) { .hero-art .speech-bubble { top: 18%; right: 6%; } }
